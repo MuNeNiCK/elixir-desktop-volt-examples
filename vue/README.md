@@ -1,6 +1,6 @@
 # Vue + Volt + elixir-desktop
 
-Phoenix app rendered in a native window via `elixir-desktop`, with `Volt` providing the frontend toolchain. **No Node.js needed at development time** — Vue Single-File Components (`.vue` with `<template>`, `<script setup>`, `<style>`) are compiled by `Vize`, a Rust port of `@vue/compiler-sfc`.
+Phoenix app rendered in a native window via `elixir-desktop`, with `Volt` building the UI assets. **No Node.js needed at development time** — Vue Single-File Components (`.vue` with `<template>`, `<script setup>`, `<style>`) are compiled by `Vize`, a Rust port of `@vue/compiler-sfc`.
 
 ## Run
 
@@ -39,5 +39,5 @@ config :volt,
 |---|---|
 | Native window | `:desktop` (wxWidgets) |
 | HTTP server | Bandit |
-| Frontend toolchain | Volt + Vize (Rust NIFs) |
+| UI asset pipeline | Volt + Vize (Rust NIFs) |
 | UI framework | Vue 3.5 |

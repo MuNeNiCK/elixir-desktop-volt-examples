@@ -1,6 +1,6 @@
 # Svelte + Volt + elixir-desktop
 
-Phoenix app rendered in a native window via `elixir-desktop`, with `Volt` providing the frontend toolchain. **No Node.js needed at development time** — `.svelte` files are compiled by Volt's Svelte plugin via Rust NIFs.
+Phoenix app rendered in a native window via `elixir-desktop`, with `Volt` building the UI assets. **No Node.js needed at development time** — `.svelte` files are compiled by Volt's Svelte plugin via Rust NIFs.
 
 Svelte 5 runes (`$state`, `$derived`, `$props`) are used throughout.
 
@@ -42,5 +42,5 @@ The `@oxc-project/runtime` package provides helper functions for the compiled Sv
 |---|---|
 | Native window | `:desktop` (wxWidgets) |
 | HTTP server | Bandit |
-| Frontend toolchain | Volt (OXC + LightningCSS + Svelte compiler in Rust) |
+| UI asset pipeline | Volt (OXC + LightningCSS + Svelte compiler in Rust) |
 | UI framework | Svelte 5 (runes) |

@@ -1,6 +1,6 @@
 # Solid + Volt + elixir-desktop
 
-Phoenix app rendered in a native window via `elixir-desktop`, with `Volt` providing the frontend toolchain. **No Node.js needed at development time** — Solid's JSX semantics (reactive DOM updates instead of `createElement`) are produced by Volt's `Volt.Plugin.Solid`, which runs the equivalent of `babel-preset-solid` through a Rust NIF.
+Phoenix app rendered in a native window via `elixir-desktop`, with `Volt` building the UI assets. **No Node.js needed at development time** — Solid's JSX semantics (reactive DOM updates instead of `createElement`) are produced by Volt's `Volt.Plugin.Solid`, which runs the equivalent of `babel-preset-solid` through a Rust NIF.
 
 ## Run
 
@@ -33,5 +33,5 @@ config :volt,
 |---|---|
 | Native window | `:desktop` (wxWidgets) |
 | HTTP server | Bandit |
-| Frontend toolchain | Volt (OXC + LightningCSS, Rust NIFs) |
+| UI asset pipeline | Volt (OXC + LightningCSS, Rust NIFs) |
 | UI framework | Solid 1.9 |

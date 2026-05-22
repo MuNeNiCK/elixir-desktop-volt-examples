@@ -1,11 +1,11 @@
 # elixir-desktop + Volt examples
 
-Node-free desktop frontend examples for Elixir.
+Phoenix desktop app examples for Elixir, using framework-based UI assets without a local Node.js toolchain.
 
 This repository combines two Elixir libraries:
 
 - [elixir-desktop](https://github.com/elixir-desktop/desktop) is a library for building desktop applications with Elixir and Phoenix. It starts a Phoenix app inside the BEAM and shows it in a native WebView window.
-- [Volt](https://github.com/elixir-volt/volt) is an Elixir frontend toolchain. It builds JavaScript, TypeScript, CSS, and framework components using Rust NIFs instead of a local Node.js-based toolchain.
+- [Volt](https://github.com/elixir-volt/volt) is an Elixir asset pipeline. It builds JavaScript, TypeScript, CSS, and framework components using Rust NIFs instead of a local Node.js-based toolchain.
 
 Together, they split the desktop app stack like this:
 
@@ -15,7 +15,7 @@ Together, they split the desktop app stack like this:
 - Volt builds those assets from files such as `app.tsx`, `.vue`, and `.svelte` components.
 - In dev, Volt also serves the assets and provides HMR.
 
-That means the desktop window is still a Phoenix app, but the React, Solid, Vue, and Svelte code is built by Volt instead of a local Node.js, npm, Vite, esbuild, Babel, or framework compiler setup.
+That means each example is still a Phoenix application, including the Elixir server side. The React, Solid, Vue, and Svelte UI assets are built by Volt instead of a local Node.js, npm, Vite, esbuild, Babel, or framework compiler setup.
 
 ## Examples
 
@@ -33,7 +33,7 @@ cd <framework>
 mix setup
 ```
 
-`mix setup` fetches Elixir dependencies, fetches frontend packages through the Elixir-based npm integration, and runs the initial Volt asset build.
+`mix setup` fetches Elixir dependencies, fetches UI packages through the Elixir-based npm integration, and runs the initial Volt asset build.
 
 ## Develop
 
@@ -51,7 +51,7 @@ In dev, Volt serves the frontend assets from the Phoenix app and provides HMR fo
 mix assets.build
 ```
 
-This is the Node-free frontend build step. Volt compiles the framework entrypoint and CSS without a local Node.js/Vite/esbuild/Babel setup.
+This is the Node-free asset build step. Volt compiles the framework entrypoint and CSS without a local Node.js/Vite/esbuild/Babel setup.
 
 ## Run from scratch
 

@@ -1,6 +1,6 @@
 # React + Volt + elixir-desktop
 
-Phoenix app rendered in a native window via `elixir-desktop`, with `Volt` providing the frontend toolchain. No Node.js needed at development time.
+Phoenix app rendered in a native window via `elixir-desktop`, with `Volt` building the UI assets. No Node.js needed at development time.
 
 ## Run
 
@@ -30,5 +30,5 @@ A native window opens at `http://127.0.0.1:4000`. The same URL is reachable in a
 |---|---|
 | Native window | `:desktop` (wxWidgets) |
 | HTTP server | Bandit |
-| Frontend toolchain | Volt (OXC + LightningCSS, Rust NIFs) |
+| UI asset pipeline | Volt (OXC + LightningCSS, Rust NIFs) |
 | UI framework | React 19 |
