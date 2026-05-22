@@ -1,0 +1,42 @@
+import Config
+
+config :vue_desktop,
+  generators: [timestamp_type: :utc_datetime]
+
+config :vue_desktop, VueDesktopWeb.Endpoint,
+  url: [host: "localhost"],
+  adapter: Bandit.PhoenixAdapter,
+  render_errors: [formats: [html: VueDesktopWeb.ErrorHTML], layout: false],
+  pubsub_server: VueDesktop.PubSub,
+  live_view: [signing_salt: "volt-desktop"]
+
+config :logger, :default_formatter,
+  format: "$time $metadata[$level] $message\n",
+  metadata: [:request_id]
+
+config :phoenix, :json_library, Jason
+
+config :volt,
+  entry: "assets/js/app.ts",
+  outdir: "priv/static/assets",
+  root: "assets",
+  sources: ["**/*.{js,ts,jsx,tsx,vue}"],
+  target: :es2020,
+  minify: false,
+  hash: false,
+  resolve_dirs: ["node_modules", "deps"],
+  tailwind: [
+    css: "assets/css/app.css",
+    sources: [
+      %{base: "lib/", pattern: "**/*.{ex,heex}"},
+      %{base: "assets/", pattern: "**/*.{js,ts,jsx,tsx,vue}"}
+    ]
+  ]
+
+config :volt, :format,
+  semi: false,
+  single_quote: true
+
+config :volt, :lint, plugins: [:typescript, :vue]
+
+import_config "#{config_env()}.exs"
